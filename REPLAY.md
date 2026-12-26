@@ -46,3 +46,16 @@ Expected values in request order are missing, 12, 36, 43, 43. Use unique request
 ## Scaling methodology
 
 Run `python scale.py --duckdb` or omit the flag for Python alone. Each size uses 100 entities, deterministic delays of 0–12 ticks and 10,000 requests. One warmup precedes three measured runs. Reported wall-clock medians separate index construction (including validation) from batch lookup (including result materialization). Inputs are already resident in memory. DuckDB uses one thread and sorts results into request order. Every SQL batch must exactly match Python. No timing threshold is enforced. Timing varies with hardware, memory and runtime. This measures a fixed query batch as history grows, not concurrent serving or disk I/O.
+
+### Reference run
+
+[GitHub Actions run 51895529192](https://github.com/shashi11193/featureguard/actions/runs/51895529192) · Ubuntu 24.04 hosted runner · Python 3.12 · DuckDB 1.3.2 · milliseconds, lower is faster.
+
+| Rows | Python build | Python 10k lookups | DuckDB build | DuckDB 10k lookups |
+|---:|---:|---:|---:|---:|
+| 1,000 | 0.45 | 3.83 | 3.78 | 8.51 |
+| 10,000 | 4.63 | 4.05 | 7.42 | 8.92 |
+| 100,000 | 60.60 | 11.32 | 48.64 | 12.40 |
+| 1,000,000 | 886.80 | 119.06 | 495.14 | 36.59 |
+
+Python returned the batch faster through 100,000 rows. At one million rows DuckDB returned identical results in about 31% of the Python time. These four samples do not establish a universal crossover. For a deployment decision, repeat with representative entity skew, query volume, input conversion and memory limits.
