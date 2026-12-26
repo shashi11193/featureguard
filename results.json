@@ -1,0 +1,38 @@
+{
+  "aggregate": {
+    "baseline_leaks": 1356,
+    "control_errors": 0,
+    "guarded_leaks": 0,
+    "oracle_errors": 0,
+    "passes": 1,
+    "queries": 2880,
+    "reduction": 0.4708333333333333
+  },
+  "regimes": [
+    {
+      "baseline_leaks": 0,
+      "guarded_leaks": 0,
+      "max_delay": 0,
+      "oracle_errors": 0,
+      "queries": 960,
+      "rows": 240
+    },
+    {
+      "baseline_leaks": 513,
+      "guarded_leaks": 0,
+      "max_delay": 3,
+      "oracle_errors": 0,
+      "queries": 960,
+      "rows": 320
+    },
+    {
+      "baseline_leaks": 843,
+      "guarded_leaks": 0,
+      "max_delay": 15,
+      "oracle_errors": 0,
+      "queries": 960,
+      "rows": 320
+    }
+  ],
+  "seed": 241
+}
