@@ -1,5 +1,8 @@
 name: Reproduce benchmark
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -10,6 +13,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - run: python3.12 -m pip install --only-binary=:all: -r requirements-duckdb.txt
       - run: python3.12 -m unittest -v
       - run: python3.12 benchmark.py > actual.json
       - run: diff -u results.json actual.json
+      - run: python3.12 scale.py --duckdb
+      - name: Verify documented example
+        run: |
+          sed -n '/^```python$/,/^```$/p' REPLAY.md | sed '1d;$d' | python3.12

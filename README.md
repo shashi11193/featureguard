@@ -75,4 +75,15 @@ For **n** input rows the build takes O(n log n) time and O(n) space. A lookup ta
 
 Run `python benchmark.py > actual.json` and `diff -u results.json actual.json`. CI runs the same comparison on pushes and pull requests. For a counterexample, include a minimal synthetic history, cutoff, expected tuple and actual output. Keep customer data out of issues.
 
-Developed with AI assistance. All examples and benchmark records are synthetic.
+Developed with AI assistance. The original benchmark above is synthetic. The separate release replay uses public observations.
+
+## Real payroll revisions and DuckDB
+
+In 16 of 308 months, the first and third growth estimates had opposite signs. [Replay both published datasets](REPLAY.md) and see how a revision changes the answer at a specific cutoff. The optional DuckDB implementation compares batch lookups with Python from 1,000 to 1,000,000 rows.
+
+```bash
+python replay.py
+python -m pip install -r requirements-duckdb.txt
+python -m unittest -v
+python scale.py --duckdb
+```
